@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge IGCSE Chemistry 0620 — Socratic Tutor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0B1628;--navy-mid:#111f38;--slate:#1a2d4a;--slate-card:#1e3452;
+  --teal:#1CE6A3;--teal-dim:#17b882;--teal-glow:#1CE6A320;
+  --amber:#F4A324;--amber-dim:#c4821c;--coral:#e05a4e;
+  --parchment:#F0EDE6;--parchment-dim:#bab7b1;
+  --blue:#4fa3d8;--purple:#a78bfa;--green:#4ade80;
+  --line:#ffffff14;--line-bright:#ffffff28;
+  --r4:4px;--r8:8px;--r12:12px;--r16:16px;
+  --sans:'Space Grotesk',sans-serif;--body:'Inter',sans-serif;--mono:'Space Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--parchment);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.display{font-family:var(--sans);font-size:clamp(2.4rem,5vw,4rem);font-weight:700;line-height:1.1;letter-spacing:-0.02em}
+.display em{font-style:normal;color:var(--teal)}
+h2{font-family:var(--sans);font-size:1.75rem;font-weight:600;letter-spacing:-0.02em;line-height:1.2}
+h3{font-family:var(--sans);font-size:1.1rem;font-weight:600;letter-spacing:-0.01em}
+h4{font-family:var(--sans);font-size:0.85rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--parchment-dim)}
+p{color:var(--parchment-dim);line-height:1.7}
+strong{color:var(--parchment);font-weight:500}
+code{font-family:var(--mono);font-size:0.8em;background:#ffffff0d;padding:2px 6px;border-radius:var(--r4);color:var(--teal)}
+
+.container{max-width:1140px;margin:0 auto;padding:0 2rem}
+.container-wide{max-width:1280px;margin:0 auto;padding:0 2rem}
+section{padding:5rem 0}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;background:#0B1628cc;backdrop-filter:blur(20px);border-bottom:0.5px solid var(--line)}
+.nav-logo{font-family:var(--sans);font-weight:700;font-size:1rem;color:var(--parchment);display:flex;align-items:center;gap:10px}
+.nav-logo-mark{width:28px;height:28px;border-radius:var(--r4);background:var(--teal);display:flex;align-items:center;justify-content:center}
+.nav-logo-mark svg{width:16px;height:16px}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{font-size:0.85rem;color:var(--parchment-dim);font-family:var(--sans);font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--teal);text-decoration:none}
+.nav-cta{font-family:var(--sans);font-size:0.8rem;font-weight:600;background:var(--teal);color:var(--navy);padding:7px 18px;border-radius:var(--r8);transition:all 0.2s}
+.nav-cta:hover{background:var(--teal-dim);text-decoration:none}
+
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:80px;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 0%,black 40%,transparent 100%)}
+.hero-glow{position:absolute;top:-10%;left:50%;transform:translateX(-50%);width:700px;height:400px;background:radial-gradient(ellipse,var(--teal-glow) 0%,transparent 70%);pointer-events:none}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal);margin-bottom:1.5rem}
+.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--teal)}
+.hero-title{margin-bottom:1.5rem}
+.hero-desc{font-size:1.05rem;margin-bottom:2rem;max-width:480px}
+.hero-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.btn-primary{font-family:var(--sans);font-weight:600;font-size:0.9rem;background:var(--teal);color:var(--navy);padding:12px 28px;border-radius:var(--r8);transition:all 0.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:var(--teal-dim);text-decoration:none;transform:translateY(-1px)}
+.btn-ghost{font-family:var(--sans);font-weight:500;font-size:0.9rem;color:var(--parchment-dim);border:0.5px solid var(--line-bright);padding:12px 24px;border-radius:var(--r8);transition:all 0.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-ghost:hover{color:var(--parchment);border-color:var(--teal);text-decoration:none}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:0.5px solid var(--line-bright);border-radius:var(--r16);overflow:hidden}
+.hero-stat{background:var(--navy-mid);padding:1.5rem;display:flex;flex-direction:column;gap:4px}
+.hero-stat-num{font-family:var(--sans);font-size:2.2rem;font-weight:700;color:var(--teal);line-height:1}
+.hero-stat-label{font-size:0.78rem;color:var(--parchment-dim);font-family:var(--sans)}
+
+.section-intro{max-width:640px;margin:0 auto 3.5rem;text-align:center}
+.section-intro h4{margin-bottom:0.75rem}
+.section-intro h2{margin-bottom:1rem}
+.section-intro p{font-size:1rem}
+
+#difference{background:var(--navy-mid);border-top:0.5px solid var(--line);border-bottom:0.5px solid var(--line)}
+.callout-block{border:0.5px solid #F4A32444;background:#F4A32410;border-radius:var(--r12);padding:1.25rem 1.5rem;display:flex;gap:1rem;align-items:flex-start;margin-bottom:2.5rem}
+.callout-icon{font-size:1.25rem;flex-shrink:0;margin-top:2px}
+.callout-body h3{font-size:0.95rem;color:var(--amber);margin-bottom:6px}
+.callout-body p{font-size:0.9rem;margin:0}
+.diff-table{width:100%;border-collapse:collapse;border:0.5px solid var(--line-bright);border-radius:var(--r12);overflow:hidden}
+.diff-table th{font-family:var(--sans);font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:14px 20px;background:var(--slate);color:var(--parchment-dim);text-align:left;border-bottom:0.5px solid var(--line-bright)}
+.diff-table td{padding:14px 20px;font-size:0.88rem;vertical-align:top;border-bottom:0.5px solid var(--line);color:var(--parchment-dim);line-height:1.6}
+.diff-table tr:last-child td{border-bottom:none}
+.diff-table tr:hover td{background:#ffffff04}
+.diff-table td:first-child{color:var(--blue);font-weight:500}
+
+.paper-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:3rem}
+.paper-card{background:var(--slate-card);border:0.5px solid var(--line-bright);border-radius:var(--r16);padding:1.5rem;display:flex;flex-direction:column;gap:1rem}
+.paper-card.featured{border-color:#1CE6A366;background:#1CE6A308}
+.paper-num{font-family:var(--mono);font-size:0.7rem;color:var(--parchment-dim);margin-bottom:4px}
+.paper-name{font-family:var(--sans);font-size:1rem;font-weight:600;color:var(--parchment)}
+.paper-detail{font-size:0.82rem;color:var(--parchment-dim)}
+.paper-pct{font-family:var(--sans);font-size:2rem;font-weight:700}
+.paper-aos{display:flex;gap:6px;flex-wrap:wrap}
+.ao-badge{font-size:0.72rem;font-weight:600;padding:3px 10px;border-radius:20px;font-family:var(--sans)}
+.ao-badge.ao1{background:#1CE6A320;color:var(--teal);border:0.5px solid #1CE6A366}
+.ao-badge.ao2{background:#4fa3d820;color:var(--blue);border:0.5px solid #4fa3d866}
+.ao-badge.ao3{background:#F4A32420;color:var(--amber);border:0.5px solid #F4A32466}
+.ao-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ao-card{background:var(--slate-card);border:0.5px solid var(--line-bright);border-radius:var(--r16);padding:1.5rem}
+.ao-pct-big{font-family:var(--sans);font-size:3rem;font-weight:700;line-height:1;margin:12px 0 6px}
+.ao-name{font-size:0.82rem;font-weight:500;color:var(--parchment);margin-bottom:10px;font-family:var(--sans)}
+.ao-desc{font-size:0.82rem;color:var(--parchment-dim);line-height:1.6}
+
+#phases{background:var(--navy-mid);border-top:0.5px solid var(--line);border-bottom:0.5px solid var(--line)}
+.periodic-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.element-card{background:var(--slate-card);border:0.5px solid var(--line-bright);border-radius:var(--r8);padding:14px 12px 12px;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;aspect-ratio:1;display:flex;flex-direction:column;justify-content:space-between}
+.element-card:hover{border-color:#1CE6A399;transform:translateY(-2px)}
+.element-card.hot{border-color:#e05a4e66}
+.element-card.hot:hover{border-color:var(--coral)}
+.element-card.heavy{border-color:#F4A32466}
+.element-card.heavy:hover{border-color:var(--amber)}
+.el-num{font-family:var(--mono);font-size:0.62rem;color:var(--parchment-dim);line-height:1}
+.el-sym{font-family:var(--sans);font-size:1.6rem;font-weight:700;color:var(--teal);line-height:1;margin:6px 0 4px}
+.element-card.hot .el-sym{color:var(--coral)}
+.element-card.heavy .el-sym{color:var(--amber)}
+.el-name{font-family:var(--sans);font-size:0.6rem;font-weight:500;color:var(--parchment);line-height:1.2}
+.el-class{font-size:0.55rem;color:var(--parchment-dim);margin-top:2px}
+.phase-detail{display:none;background:var(--slate-card);border:0.5px solid #1CE6A366;border-radius:var(--r12);padding:1.5rem;margin-top:1.5rem;position:relative}
+.phase-detail.active{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.detail-content h3{font-size:1.05rem;margin-bottom:8px;color:var(--parchment)}
+.detail-content p{font-size:0.88rem;line-height:1.7}
+.detail-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tag{font-size:0.7rem;font-weight:500;padding:3px 10px;border-radius:20px;border:0.5px solid;font-family:var(--sans)}
+.tag.teal{background:var(--teal-glow);color:var(--teal);border-color:#1CE6A366}
+.tag.blue{background:#4fa3d820;color:var(--blue);border-color:#4fa3d866}
+.tag.coral{background:#e05a4e20;color:var(--coral);border-color:#e05a4e66}
+.tag.amber{background:#F4A32420;color:var(--amber);border-color:#F4A32466}
+.tag.gray{background:#ffffff0a;color:var(--parchment-dim);border-color:var(--line-bright)}
+.detail-meta{border-left:0.5px solid var(--line-bright);padding-left:2rem}
+.detail-meta h4{margin-bottom:12px}
+.meta-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--line);font-size:0.82rem}
+.meta-row:last-child{border-bottom:none}
+.meta-row span:first-child{color:var(--parchment-dim)}
+.meta-row span:last-child{color:var(--parchment);font-weight:500;font-family:var(--sans)}
+.phase-close{position:absolute;top:1rem;right:1rem;background:none;border:0.5px solid var(--line-bright);color:var(--parchment-dim);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:0.8rem;transition:all 0.2s;display:flex;align-items:center;justify-content:center}
+.phase-close:hover{border-color:var(--teal);color:var(--teal)}
+
+.layers-wrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.layer-card{background:var(--slate-card);border:0.5px solid var(--line-bright);border-radius:var(--r16);padding:1.75rem;position:relative;overflow:hidden}
+.layer-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.layer-card.l1::before{background:var(--teal)}
+.layer-card.l2::before{background:var(--blue)}
+.layer-card.l3::before{background:var(--amber)}
+.layer-num{font-family:var(--mono);font-size:0.65rem;color:var(--parchment-dim);margin-bottom:10px}
+.layer-title{font-family:var(--sans);font-size:1rem;font-weight:600;color:var(--parchment);margin-bottom:10px}
+.layer-body{font-size:0.85rem;color:var(--parchment-dim);line-height:1.7;margin-bottom:1.25rem}
+.layer-example{border-radius:var(--r8);padding:12px 14px;font-size:0.8rem;font-style:italic;line-height:1.55}
+.l1 .layer-example{background:var(--teal-glow);color:var(--teal);border-left:2px solid var(--teal)}
+.l2 .layer-example{background:#4fa3d818;color:var(--blue);border-left:2px solid var(--blue)}
+.l3 .layer-example{background:#F4A32418;color:var(--amber);border-left:2px solid var(--amber)}
+.cw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:2.5rem}
+.cw-card{background:var(--slate-card);border:0.5px solid var(--line-bright);border-radius:var(--r8);padding:14px}
+.cw-word{font-family:var(--sans);font-size:0.95rem;font-weight:600;color:var(--parchment);margin-bottom:6px}
+.cw-def{font-size:0.78rem;color:var(--parchment-dim);line-height:1.5}
+
+#engines{background:var(--navy-mid);border-top:0.5px solid var(--line);border-bottom:0.5px solid var(--line)}
+.engines-list{display:flex;flex-direction:column;gap:12px}
+.engine-row{display:grid;grid-template-columns:64px 1fr auto;align-items:start;gap:1.5rem;background:var(--slate-card);border:0.5px solid var(--line-bright);border-radius:var(--r16);padding:1.5rem;transition:border-color 0.2s}
+.engine-row:hover{border-color:#1CE6A366}
+.engine-icon{width:52px;height:52px;border-radius:var(--r12);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
+.engine-body h3{font-size:1rem;margin-bottom:6px}
+.engine-body p{font-size:0.85rem;color:var(--parchment-dim);line-height:1.65}
+.engine-ao{display:flex;flex-direction:column;gap:6px;align-items:flex-end;padding-top:4px;flex-shrink:0}
+
+.term-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.term-card{background:var(--slate-card);border:0.5px solid var(--line-bright);border-radius:var(--r16);padding:1.5rem;border-top:2px solid}
+.term-card.t1{border-top-color:var(--teal)}
+.term-card.t2{border-top-color:var(--blue)}
+.term-card.t3{border-top-color:var(--amber)}
+.term-label{font-family:var(--sans);font-size:0.7rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px}
+.t1 .term-label{color:var(--teal)}
+.t2 .term-label{color:var(--blue)}
+.t3 .term-label{color:var(--amber)}
+.term-card h3{font-size:1rem;margin-bottom:10px}
+.term-card p{font-size:0.85rem;line-height:1.65;margin-bottom:1rem}
+.term-example{border-radius:var(--r8);padding:12px 14px;font-size:0.8rem;line-height:1.6}
+.t1 .term-example{background:var(--teal-glow);color:var(--teal)}
+.t2 .term-example{background:#4fa3d818;color:var(--blue)}
+.t3 .term-example{background:#F4A32418;color:var(--amber)}
+
+.limits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.limit-card{background:var(--slate-card);border:0.5px solid var(--line-bright);border-radius:var(--r16);padding:1.5rem;border-left:3px solid}
+.limit-card.lc{border-left-color:var(--coral)}
+.limit-card.la{border-left-color:var(--amber)}
+.limit-card.lb{border-left-color:var(--blue)}
+.limit-icon{font-size:1.75rem;margin-bottom:12px}
+.limit-card h3{font-size:0.95rem;margin-bottom:8px}
+.limit-card.lc h3{color:var(--coral)}
+.limit-card.la h3{color:var(--amber)}
+.limit-card.lb h3{color:var(--blue)}
+.limit-card p{font-size:0.83rem;line-height:1.65}
+
+#tools{background:var(--navy-mid);border-top:0.5px solid var(--line);border-bottom:0.5px solid var(--line)}
+.tool-category{margin-bottom:2.5rem}
+.tool-category-label{font-family:var(--sans);font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--parchment-dim);margin-bottom:1rem;display:flex;align-items:center;gap:12px}
+.tool-category-label::after{content:'';flex:1;height:0.5px;background:var(--line-bright)}
+.tool-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tool-card{background:var(--slate-card);border:0.5px solid var(--line-bright);border-radius:var(--r16);padding:1.25rem;display:grid;grid-template-columns:48px 1fr;gap:1rem;transition:border-color 0.2s}
+.tool-card:hover{border-color:#1CE6A366}
+.tool-card.featured{border-color:#1CE6A344;background:#1CE6A306}
+.tool-logo{width:44px;height:44px;border-radius:var(--r8);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.tool-header{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
+.tool-name{font-family:var(--sans);font-size:0.95rem;font-weight:600;color:var(--parchment)}
+.tool-price{font-size:0.68rem;font-weight:600;padding:2px 8px;border-radius:20px;font-family:var(--sans);flex-shrink:0}
+.tool-price.free{background:#4ade8020;color:var(--green);border:0.5px solid #4ade8066}
+.tool-price.paid{background:#a78bfa20;color:var(--purple);border:0.5px solid #a78bfa66}
+.tool-price.freemium{background:#4fa3d820;color:var(--blue);border:0.5px solid #4fa3d866}
+.tool-url{font-size:0.75rem;color:var(--parchment-dim);margin-bottom:8px;font-family:var(--mono)}
+.tool-desc{font-size:0.82rem;color:var(--parchment-dim);line-height:1.6;margin-bottom:10px}
+.tool-chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{font-size:0.68rem;padding:2px 8px;border-radius:20px;border:0.5px solid var(--line-bright);color:var(--parchment-dim);font-family:var(--sans)}
+
+#cta{border-top:0.5px solid var(--line)}
+.cta-inner{border:0.5px solid var(--line-bright);border-radius:var(--r16);padding:4rem;text-align:center;background:var(--navy-mid);position:relative;overflow:hidden}
+.cta-inner::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:300px;background:radial-gradient(ellipse,var(--teal-glow) 0%,transparent 70%);pointer-events:none}
+.cta-inner h2{margin-bottom:1rem;position:relative}
+.cta-inner p{margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto;position:relative}
+.cta-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative}
+.cta-footnote{font-size:0.78rem;color:var(--parchment-dim);margin-top:1.5rem;position:relative}
+
+footer{border-top:0.5px solid var(--line);padding:2rem 0}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-left{font-family:var(--sans);font-size:0.82rem;color:var(--parchment-dim)}
+.footer-left strong{color:var(--parchment)}
+.footer-right{font-size:0.78rem;color:var(--parchment-dim)}
+.footer-dot{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--teal);vertical-align:middle;margin:0 6px}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-stats{display:none}
+  .paper-cards,.ao-grid,.layers-wrap,.term-grid,.limits-grid{grid-template-columns:1fr}
+  .periodic-grid{grid-template-columns:repeat(4,1fr)}
+  .phase-detail.active{grid-template-columns:1fr}
+  .cw-grid{grid-template-columns:repeat(2,1fr)}
+  .tool-cards{grid-template-columns:1fr}
+  .engine-row{grid-template-columns:1fr}
+  .engine-icon{display:none}
+  .cta-inner{padding:2.5rem 1.5rem}
+  nav .nav-links{display:none}
+}
+@media(max-width:600px){
+  .container,.container-wide{padding:0 1.25rem}
+  section{padding:3.5rem 0}
+  .periodic-grid{grid-template-columns:repeat(3,1fr)}
+  .cw-grid{grid-template-columns:1fr 1fr}
+  .tool-card{grid-template-columns:1fr}
+  .tool-logo{display:none}
+  .hero-actions{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 16 16" fill="none" stroke="#0B1628" stroke-width="2" stroke-linecap="round">
+        <circle cx="8" cy="8" r="2"/><circle cx="8" cy="8" r="6"/>
+        <line x1="8" y1="2" x2="8" y2="0"/><line x1="8" y1="14" x2="8" y2="16"/>
+      </svg>
+    </div>
+    SMS Chemistry Tutor
+  </div>
+  <div class="nav-links">
+    <a href="#difference">Approach</a>
+    <a href="#assessment">Assessment</a>
+    <a href="#phases">Phases</a>
+    <a href="#engines">Engines</a>
+    <a href="#tools">AI Tools</a>
+  </div>
+  <a class="nav-cta" href="https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf" target="_blank">Syllabus PDF ↗</a>
+</nav>
+
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">Cambridge IGCSE Chemistry 0620</div>
+        <h1 class="display hero-title">A Socratic tutor for <em>Chemistry</em></h1>
+        <p class="hero-desc">How the architecture that powers the 0500 English tutor would be redesigned for Chemistry — covering all twelve syllabus topics, five learning engines, command word precision, and recommended AI tools.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#phases">Explore the twelve phases</a>
+          <a class="btn-ghost" href="#difference">Why it's different →</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num">12</div><div class="hero-stat-label">Syllabus topics as phases</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">5</div><div class="hero-stat-label">Learning engines</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">50%</div><div class="hero-stat-label">Marks from AO1 recall</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">A*</div><div class="hero-stat-label">Extended pathway target</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="difference">
+  <div class="container">
+    <div class="section-intro fade-in">
+      <h4>The fundamental difference</h4>
+      <h2>Why the architecture must change</h2>
+      <p>English 0500 is a skills subject — Socratic questioning works from session one. Chemistry requires a content layer first. The tutor must be redesigned around this constraint.</p>
+    </div>
+    <div class="fade-in">
+      <div class="callout-block">
+        <div class="callout-icon">⚠</div>
+        <div class="callout-body">
+          <h3>The core constraint</h3>
+          <p>A student who hasn't encountered the mole concept cannot reason about mole calculations Socratically. The Chemistry tutor must do two distinct jobs: knowledge acquisition first, then Socratic application. The 0500 tutor only does the second.</p>
+        </div>
+      </div>
+      <table class="diff-table">
+        <thead><tr><th>Dimension</th><th>English 0500</th><th>Chemistry 0620</th></tr></thead>
+        <tbody>
+          <tr><td>Starting point</td><td>Skills-first — Socratic questioning from session one. No prior content required.</td><td>Content-first — knowledge consolidation must precede application. Skipping this breaks the Socratic chain.</td></tr>
+          <tr><td>AO weighting</td><td>Skills dominate — AO3 writing and AO4 accuracy carry the most marks.</td><td>AO1 is 50% of total marks — half the exam is pure knowledge recall and precise definition.</td></tr>
+          <tr><td>Practical component</td><td>None — all papers test reading and writing skills only.</td><td>Paper 5 or 6 tests experimental skills (20% of grade) — a dedicated engine is required.</td></tr>
+          <tr><td>Interface demands</td><td>Text only — no equations, symbols, or diagrams in responses.</td><td>Chemical equations, dot-and-cross diagrams, structural formulae — the interface must handle scientific notation.</td></tr>
+          <tr><td>Command words</td><td>Relevant but general — analyse, explain, compare.</td><td>Strictly marked and technically specific. State ≠ Describe ≠ Explain. Wrong level costs marks even when the chemistry is correct.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="assessment">
+  <div class="container">
+    <div class="section-intro fade-in">
+      <h4>Assessment structure</h4>
+      <h2>Three papers, one qualification</h2>
+      <p>All Extended candidates take Papers 2, 4 and either 5 or 6. The tutor prepares for all three — with Paper 4 (50% of grade) as the primary target.</p>
+    </div>
+    <div class="paper-cards fade-in">
+      <div class="paper-card">
+        <div><div class="paper-num">PAPER 2</div><div class="paper-name">Multiple Choice Extended</div><div class="paper-detail">40 four-option MCQs · 45 minutes</div></div>
+        <div class="paper-pct" style="color:var(--teal)">30%</div>
+        <div class="paper-aos"><span class="ao-badge ao1">AO1</span><span class="ao-badge ao2">AO2</span></div>
+        <p style="font-size:0.82rem">Knowledge Checker engine. Cold recall drills. Elimination technique. Time pressure simulation.</p>
+      </div>
+      <div class="paper-card featured">
+        <div><div class="paper-num">PAPER 4 — PRIMARY TARGET</div><div class="paper-name">Theory Extended</div><div class="paper-detail">Short-answer + structured questions · 1h 15m</div></div>
+        <div class="paper-pct" style="color:var(--teal)">50%</div>
+        <div class="paper-aos"><span class="ao-badge ao1">AO1</span><span class="ao-badge ao2">AO2</span></div>
+        <p style="font-size:0.82rem">All five engines. Command word precision. Novel context application. Equation building. Calculation drills.</p>
+      </div>
+      <div class="paper-card">
+        <div><div class="paper-num">PAPER 6</div><div class="paper-name">Alternative to Practical</div><div class="paper-detail">Data analysis + method critique · 1h</div></div>
+        <div class="paper-pct" style="color:var(--amber)">20%</div>
+        <div class="paper-aos"><span class="ao-badge ao3">AO3</span></div>
+        <p style="font-size:0.82rem">Practical Scenario engine. Experimental language precision. Error analysis. Improvement suggestions.</p>
+      </div>
+    </div>
+    <div class="ao-grid fade-in">
+      <div class="ao-card" style="border-top:2px solid var(--teal)">
+        <div><span class="ao-badge ao1">AO1</span></div>
+        <div class="ao-pct-big" style="color:var(--teal)">50%</div>
+        <div class="ao-name">Knowledge with understanding</div>
+        <p class="ao-desc">Scientific facts, laws, definitions, concepts, theories, vocabulary, and applications. The largest single block — demands precision in recall and exact definition wording.</p>
+      </div>
+      <div class="ao-card" style="border-top:2px solid var(--blue)">
+        <div><span class="ao-badge ao2">AO2</span></div>
+        <div class="ao-pct-big" style="color:var(--blue)">30%</div>
+        <div class="ao-name">Handling information and problem-solving</div>
+        <p class="ao-desc">Interpreting data, identifying patterns, making predictions, and solving problems in unfamiliar contexts. Explicitly designed by Cambridge to test principles, not patterns.</p>
+      </div>
+      <div class="ao-card" style="border-top:2px solid var(--amber)">
+        <div><span class="ao-badge ao3">AO3</span></div>
+        <div class="ao-pct-big" style="color:var(--amber)">20%</div>
+        <div class="ao-name">Experimental skills and investigations</div>
+        <p class="ao-desc">Planning, observing, interpreting, evaluating, and improving experiments. Tested entirely in Paper 5 or 6. Requires a dedicated engine with its own language standards.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="phases">
+  <div class="container-wide">
+    <div class="section-intro fade-in">
+      <h4>The twelve topic phases</h4>
+      <h2>A periodic table of learning</h2>
+      <p>Each syllabus topic becomes a phase. Like elements, later phases depend on earlier ones. Click any cell to explore the phase in detail.</p>
+    </div>
+    <div class="periodic-grid fade-in" id="periodicGrid">
+      <div class="element-card" data-phase="1" onclick="showPhase(1)"><div class="el-num">01</div><div class="el-sym">Sm</div><div class="el-name">States of Matter</div><div class="el-class">Foundation</div></div>
+      <div class="element-card" data-phase="2" onclick="showPhase(2)"><div class="el-num">02</div><div class="el-sym">At</div><div class="el-name">Atoms &amp; Compounds</div><div class="el-class">Structural</div></div>
+      <div class="element-card heavy" data-phase="3" onclick="showPhase(3)"><div class="el-num">03</div><div class="el-sym">St</div><div class="el-name">Stoichiometry</div><div class="el-class">Quantitative</div></div>
+      <div class="element-card" data-phase="4" onclick="showPhase(4)"><div class="el-num">04</div><div class="el-sym">El</div><div class="el-name">Electrochemistry</div><div class="el-class">Applied</div></div>
+      <div class="element-card" data-phase="5" onclick="showPhase(5)"><div class="el-num">05</div><div class="el-sym">En</div><div class="el-name">Chemical Energetics</div><div class="el-class">Thermodynamic</div></div>
+      <div class="element-card hot" data-phase="6" onclick="showPhase(6)"><div class="el-num">06</div><div class="el-sym">Rx</div><div class="el-name">Chemical Reactions</div><div class="el-class">A* territory</div></div>
+      <div class="element-card" data-phase="7" onclick="showPhase(7)"><div class="el-num">07</div><div class="el-sym">Ab</div><div class="el-name">Acids, Bases &amp; Salts</div><div class="el-class">High mark density</div></div>
+      <div class="element-card" data-phase="8" onclick="showPhase(8)"><div class="el-num">08</div><div class="el-sym">Pt</div><div class="el-name">Periodic Table</div><div class="el-class">Pattern-based</div></div>
+      <div class="element-card" data-phase="9" onclick="showPhase(9)"><div class="el-num">09</div><div class="el-sym">Me</div><div class="el-name">Metals</div><div class="el-class">Recall-dense</div></div>
+      <div class="element-card" data-phase="10" onclick="showPhase(10)"><div class="el-num">10</div><div class="el-sym">Ev</div><div class="el-name">Environment</div><div class="el-class">Data-heavy</div></div>
+      <div class="element-card hot" data-phase="11" onclick="showPhase(11)"><div class="el-num">11</div><div class="el-sym">Or</div><div class="el-name">Organic Chemistry</div><div class="el-class">Content-dense</div></div>
+      <div class="element-card hot" data-phase="12" onclick="showPhase(12)"><div class="el-num">12</div><div class="el-sym">Xa</div><div class="el-name">Experimental Analysis</div><div class="el-class">AO3 focus</div></div>
+    </div>
+    <div class="phase-detail" id="phaseDetail">
+      <div class="detail-content">
+        <h3 id="detailTitle"></h3>
+        <p id="detailDesc"></p>
+        <div class="detail-tags" id="detailTags"></div>
+      </div>
+      <div class="detail-meta">
+        <h4>Phase details</h4>
+        <div id="detailMeta"></div>
+      </div>
+      <button class="phase-close" onclick="closePhase()" aria-label="Close phase detail">&#x2715;</button>
+    </div>
+  </div>
+</section>
+
+<section id="layers">
+  <div class="container">
+    <div class="section-intro fade-in">
+      <h4>Three simultaneous layers</h4>
+      <h2>Every session runs all three</h2>
+      <p>Just as 0500 runs Mechanics, Reading Depth, and Cambridge Application simultaneously, Chemistry runs three layers within every phase.</p>
+    </div>
+    <div class="layers-wrap fade-in">
+      <div class="layer-card l1">
+        <div class="layer-num">LAYER 01</div>
+        <div class="layer-title">Knowledge consolidation</div>
+        <div class="layer-body">The tutor asks the student to recall, define, state, and explain specific syllabus points. If the student cannot recall something, the tutor asks a question that leads them to reconstruct it — never simply supplying the answer. This builds durable knowledge rather than short-term recognition.</div>
+        <div class="layer-example">"You know sodium chloride conducts when molten but not when solid. What must be true about the particles when it melts that wasn't true in solid form?"</div>
+      </div>
+      <div class="layer-card l2">
+        <div class="layer-num">LAYER 02</div>
+        <div class="layer-title">Application and problem-solving</div>
+        <div class="layer-body">Once a concept is recalled, the tutor presents it immediately in an unfamiliar context — exactly as Paper 4 does. Cambridge's AO2 questions give students data or scenarios they haven't seen and ask them to apply known principles. The Socratic method works naturally here: present the novel scenario as a question, then wait.</div>
+        <div class="layer-example">AO2 questions are explicitly designed to reward students who understand principles rather than patterns — preparation must mirror this structure.</div>
+      </div>
+      <div class="layer-card l3">
+        <div class="layer-num">LAYER 03</div>
+        <div class="layer-title">Command word precision</div>
+        <div class="layer-body">Cambridge has strict command words. Most students lose marks not because they lack knowledge but because they write an explanation when the question says "state". The tutor explicitly flags which command word applies to each question and evaluates whether the response matched the required level.</div>
+        <div class="layer-example">Getting the command word level wrong costs marks even when the underlying chemistry is entirely correct. This is the highest-yield differentiator for A*.</div>
+      </div>
+    </div>
+    <div class="cw-grid fade-in">
+      <div class="cw-card"><div class="cw-word">State</div><div class="cw-def">A factual answer only. No explanation needed or expected. One sentence or fewer.</div></div>
+      <div class="cw-card"><div class="cw-word">Describe</div><div class="cw-def">A factual account of what happens. No reason or mechanism required.</div></div>
+      <div class="cw-card"><div class="cw-word">Explain</div><div class="cw-def">Give a reason using "because" or a causal link. Mechanism required.</div></div>
+      <div class="cw-card"><div class="cw-word">Deduce</div><div class="cw-def">Draw a conclusion from the information given in the question — not from memory alone.</div></div>
+      <div class="cw-card"><div class="cw-word">Predict</div><div class="cw-def">Give a specific outcome with justification from known principles.</div></div>
+      <div class="cw-card"><div class="cw-word">Calculate</div><div class="cw-def">Use numbers and a formula. Show every step — method marks exist.</div></div>
+      <div class="cw-card"><div class="cw-word">Suggest</div><div class="cw-def">Apply knowledge creatively to an unfamiliar situation. No single right answer.</div></div>
+      <div class="cw-card"><div class="cw-word">Determine</div><div class="cw-def">Find a value using information provided — often from a graph or data table.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="engines">
+  <div class="container">
+    <div class="section-intro fade-in">
+      <h4>Five learning engines</h4>
+      <h2>Redesigned for Chemistry's demands</h2>
+      <p>Analogous to the five engines in 0500, each rebuilt for the specific demands of Chemistry — knowledge recall, equation building, quantitative problem-solving, practical skills, and novel context application.</p>
+    </div>
+    <div class="engines-list fade-in">
+      <div class="engine-row">
+        <div class="engine-icon" style="background:#1CE6A318">&#129504;</div>
+        <div class="engine-body">
+          <h3>Engine 1 — Knowledge Checker</h3>
+          <p>At the start of every session, the tutor presents a random set of syllabus points from the current phase and asks the student to recall them cold — definitions, equations, properties — without context or clues. A correct, precisely worded answer advances. An imprecise answer triggers a Socratic correction sequence, not a lecture. Directly simulates the MCQ recall demand of Paper 2.</p>
+        </div>
+        <div class="engine-ao"><span class="ao-badge ao1">AO1</span><span class="ao-badge ao2">AO2</span></div>
+      </div>
+      <div class="engine-row">
+        <div class="engine-icon" style="background:#4fa3d818">&#9879;</div>
+        <div class="engine-body">
+          <h3>Engine 2 — Equation Builder</h3>
+          <p>For every reaction in the syllabus, the tutor asks the student to build the symbol equation from components — reactants, products, state symbols, balancing. This is not formula-checking: it is a conversation about why each element appears, what the state symbols mean, and why the equation must be balanced. The student types the equation; the tutor evaluates it step by step.</p>
+        </div>
+        <div class="engine-ao"><span class="ao-badge ao1">AO1</span></div>
+      </div>
+      <div class="engine-row">
+        <div class="engine-icon" style="background:#F4A32418">&#128290;</div>
+        <div class="engine-body">
+          <h3>Engine 3 — Calculation Driller</h3>
+          <p>Stoichiometry, mole calculations, titration, percentage yield, and concentration are presented as worked conversations. The tutor gives a scenario, asks what formula or approach is needed first, waits, then asks for the next step. It never provides the answer — it asks the next question in the chain. Significant figures are evaluated as a separate question. Students who rush to a number without setting out method are pushed to slow down.</p>
+        </div>
+        <div class="engine-ao"><span class="ao-badge ao2">AO2</span></div>
+      </div>
+      <div class="engine-row">
+        <div class="engine-icon" style="background:#e05a4e18">&#128300;</div>
+        <div class="engine-body">
+          <h3>Engine 4 — Practical Scenario</h3>
+          <p>Presents Paper 6-style questions: a described experiment, a set of observations or data, and questions about method, sources of error, improvements, and conclusions. The tutor evaluates whether the student uses correct experimental language — "anomalous result" not "wrong result", "systematic error" not "mistake", "precision" not "accuracy" when that is what is meant. Concentrated in Phase 12 but threaded through every phase.</p>
+        </div>
+        <div class="engine-ao"><span class="ao-badge ao3">AO3</span></div>
+      </div>
+      <div class="engine-row">
+        <div class="engine-icon" style="background:#a78bfa18">&#127758;</div>
+        <div class="engine-body">
+          <h3>Engine 5 — Novel Context</h3>
+          <p>Every two or three sessions, the tutor presents a real-world application of chemistry that the student has not encountered in the syllabus, and asks them to apply principles from phases already completed. This is direct preparation for AO2's "unfamiliar context" questions — explicitly designed by Cambridge to reward students who understand principles rather than patterns. No prior exposure to the scenario is possible; only transferable understanding helps.</p>
+        </div>
+        <div class="engine-ao"><span class="ao-badge ao2">AO2</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="terminology">
+  <div class="container">
+    <div class="section-intro fade-in">
+      <h4>Terminology bank</h4>
+      <h2>Three categories, the same four-stage system</h2>
+      <p>Analogous to the 0500 vocabulary bank — but for scientific language. Each entry moves from New to Seen to Practised to Mastered through active production, not passive review.</p>
+    </div>
+    <div class="term-grid fade-in">
+      <div class="term-card t1">
+        <div class="term-label">Category 1</div>
+        <h3>Precision definitions</h3>
+        <p>The exact Cambridge-required wording for every key term. Paper 4 often asks students to "define" and awards marks against specific keywords — all must be present. An approximation is not enough.</p>
+        <div class="term-example">"Electrolysis is the decomposition of an <strong>ionic compound</strong>, when <strong>molten or in aqueous solution</strong>, by the passage of an <strong>electric current</strong>." Three keywords — all required for full marks.</div>
+      </div>
+      <div class="term-card t2">
+        <div class="term-label">Category 2</div>
+        <h3>Equation library</h3>
+        <p>All required symbol equations organised by topic. Students mark each equation through the same four stages as the vocabulary bank — New, Seen, Practised, Mastered — by writing it from memory and having it evaluated.</p>
+        <div class="term-example">Covers all equations listed in the syllabus, including ionic equations and half-equations for Supplement candidates. State symbols are evaluated separately.</div>
+      </div>
+      <div class="term-card t3">
+        <div class="term-label">Category 3</div>
+        <h3>Command word glossary</h3>
+        <p>State, Describe, Explain, Deduce, Predict, Calculate, Suggest, Compare, Sketch, Plot, Determine — with examples of correct and incorrect responses at each level. No equivalent exists in 0500.</p>
+        <div class="term-example">Built first after the core phase structure — the highest yield single feature for A* performance in Chemistry.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="limits" style="background:var(--navy-mid);border-top:0.5px solid var(--line);border-bottom:0.5px solid var(--line)">
+  <div class="container">
+    <div class="section-intro fade-in">
+      <h4>Honest constraints</h4>
+      <h2>What the tutor cannot do</h2>
+      <p>Naming these constraints is essential — they drive the decisions about which AI tools to add alongside the Socratic tutor.</p>
+    </div>
+    <div class="limits-grid fade-in">
+      <div class="limit-card lc">
+        <div class="limit-icon">&#129514;</div>
+        <h3>Cannot replace lab work</h3>
+        <p>The tutor can simulate Paper 6 written scenarios but cannot replace physical laboratory experience. Students sitting Paper 5 must do real practical experiments. The tutor prepares for Paper 6 only — Labster fills the gap for Paper 5 where physical lab access is unavailable.</p>
+      </div>
+      <div class="limit-card la">
+        <div class="limit-icon">&#9883;</div>
+        <h3>Cannot render diagrams</h3>
+        <p>Dot-and-cross diagrams, structural formulae, heating and cooling curves, and Periodic Table displays require LaTeX, MathML, or SVG rendering. A text-only interface handles these by describing diagrams verbally and asking students to draw on paper, then describe what they drew — Socratic but limited.</p>
+      </div>
+      <div class="limit-card lb">
+        <div class="limit-icon">&#128208;</div>
+        <h3>Cannot verify calculations exactly</h3>
+        <p>Detecting significant figure errors (2.4 mol vs 2.40 mol), unit errors, and rounding differences requires numerical parsing beyond text matching. The solution: ask students to show every step of working, evaluate the method Socratically, and ask about significant figures as a separate explicit question.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="container">
+    <div class="section-intro fade-in">
+      <h4>Recommended AI tools</h4>
+      <h2>The complete toolkit</h2>
+      <p>Eight tools — paid and free — that address the tutor's constraints and extend its capability. Each was selected for a specific gap the text-based tutor cannot fill.</p>
+    </div>
+
+    <div class="tool-category fade-in">
+      <div class="tool-category-label">Equations and diagrams</div>
+      <div class="tool-cards">
+        <div class="tool-card featured">
+          <div class="tool-logo" style="background:var(--teal-glow)">&#128290;</div>
+          <div>
+            <div class="tool-header"><div class="tool-name">Wolfram Alpha</div><span class="tool-price freemium">Free + Pro</span></div>
+            <div class="tool-url">wolframalpha.com &middot; $7.99/month Pro</div>
+            <div class="tool-desc">Step-by-step calculation checking for stoichiometry and mole calculations. Students enter their working and see exactly where it diverges from the correct method. The free tier handles most IGCSE-level calculations. Pro adds step-by-step explanations and is worth the cost for Phase 3 intensive work.</div>
+            <div class="tool-chips"><span class="chip">Stoichiometry</span><span class="chip">Mole calculations</span><span class="chip">Step-by-step</span><span class="chip">Phase 3</span></div>
+          </div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-logo" style="background:#4fa3d818">&#9883;</div>
+          <div>
+            <div class="tool-header"><div class="tool-name">ChemDoodle Web</div><span class="tool-price free">Free</span></div>
+            <div class="tool-url">chemdoodle.com &middot; Fully free web version</div>
+            <div class="tool-desc">Drawing and checking structural formulae, dot-and-cross diagrams, and displayed formulae. The student draws the structure the tutor asks for, then submits it for comparison. Bridges the text-only limitation of the main tutor. ChemDraw for iPad is more polished but costs $9.99/month.</div>
+            <div class="tool-chips"><span class="chip">Structural formulae</span><span class="chip">Dot-and-cross</span><span class="chip">Organic structures</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-category fade-in">
+      <div class="tool-category-label">Spaced recall and knowledge</div>
+      <div class="tool-cards">
+        <div class="tool-card featured">
+          <div class="tool-logo" style="background:#F4A32418">&#127183;</div>
+          <div>
+            <div class="tool-header"><div class="tool-name">Anki</div><span class="tool-price free">Free</span></div>
+            <div class="tool-url">apps.ankiweb.net &middot; Free desktop and Android, $24.99 iOS</div>
+            <div class="tool-desc">Spaced repetition flashcard system — the gold standard for knowledge retention. The Chemistry terminology bank definitions and equations are natural Anki content. 30 minutes of Socratic tutor work followed by 10 minutes of Anki covers both application and spaced recall. Pre-made IGCSE Chemistry decks exist on AnkiWeb.</div>
+            <div class="tool-chips"><span class="chip">Spaced repetition</span><span class="chip">Definitions</span><span class="chip">Equations</span><span class="chip">AO1</span></div>
+          </div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-logo" style="background:#a78bfa18">&#10024;</div>
+          <div>
+            <div class="tool-header"><div class="tool-name">Khanmigo</div><span class="tool-price free">Free</span></div>
+            <div class="tool-url">khanacademy.org &middot; Free</div>
+            <div class="tool-desc">Khan Academy's Socratic AI tutor integrated with their Chemistry library. Strong on atomic structure, stoichiometry, and chemical reactions. Useful as a supplement when a student needs concept explanation before Socratic questioning can work. Does not use Cambridge's syllabus structure or command word system — supplementary only.</div>
+            <div class="tool-chips"><span class="chip">Concept explanation</span><span class="chip">Socratic method</span><span class="chip">Free</span><span class="chip">US curriculum bias</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-category fade-in">
+      <div class="tool-category-label">Paper 6 and data analysis</div>
+      <div class="tool-cards">
+        <div class="tool-card">
+          <div class="tool-logo" style="background:#1CE6A318">&#128200;</div>
+          <div>
+            <div class="tool-header"><div class="tool-name">Desmos</div><span class="tool-price free">Free</span></div>
+            <div class="tool-url">desmos.com &middot; Free</div>
+            <div class="tool-desc">Graphing tool for Paper 6-style data tasks — plotting rate of reaction data, drawing best-fit lines, identifying anomalous results, and calculating gradients. Cambridge expects students to plot by hand in the exam, but Desmos lets them see what a correct graph looks like. The tutor describes a dataset, the student plots it in Desmos, then describes what they see back to the tutor.</div>
+            <div class="tool-chips"><span class="chip">Graph plotting</span><span class="chip">Paper 6</span><span class="chip">AO3</span><span class="chip">Best-fit lines</span></div>
+          </div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-logo" style="background:#e05a4e18">&#128300;</div>
+          <div>
+            <div class="tool-header"><div class="tool-name">Labster</div><span class="tool-price paid">Paid</span></div>
+            <div class="tool-url">labster.com &middot; ~$99/year individual</div>
+            <div class="tool-desc">Virtual chemistry laboratory simulations. The closest available substitute for actual lab experience. Simulations include titration, electrolysis, chromatography, and qualitative analysis — all directly relevant to the syllabus. The AI lab assistant uses Socratic questioning. Essential if physical lab access is unavailable.</div>
+            <div class="tool-chips"><span class="chip">Virtual lab</span><span class="chip">AO3</span><span class="chip">Paper 5 / 6</span><span class="chip">Titration</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-category fade-in">
+      <div class="tool-category-label">General AI reasoning</div>
+      <div class="tool-cards">
+        <div class="tool-card">
+          <div class="tool-logo" style="background:#4fa3d818">&#129302;</div>
+          <div>
+            <div class="tool-header"><div class="tool-name">ChatGPT o1 / Code Interpreter</div><span class="tool-price freemium">Free + Plus $20/mo</span></div>
+            <div class="tool-url">chatgpt.com &middot; Free tier / Plus $20/month</div>
+            <div class="tool-desc">For quantitative chemistry, Code Interpreter can execute Python to verify calculations exactly, handling significant figures and unit tracking in a way a text-only tutor cannot. The o1 reasoning model is specifically strong on multi-step chemistry problems. Use as a calculation verifier alongside the Socratic tutor — not as a replacement for it.</div>
+            <div class="tool-chips"><span class="chip">Calculation verification</span><span class="chip">Sig. figures</span><span class="chip">Multi-step problems</span></div>
+          </div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-logo" style="background:#ffffff0a">&#128269;</div>
+          <div>
+            <div class="tool-header"><div class="tool-name">Perplexity</div><span class="tool-price freemium">Free + Pro $20/mo</span></div>
+            <div class="tool-url">perplexity.ai &middot; Free tier / Pro $20/month</div>
+            <div class="tool-desc">Real-time search-grounded AI — useful for finding current scientific consensus on environmental chemistry topics (Phase 10) where the syllabus interfaces with evolving real-world data. Also strong for locating Cambridge mark scheme examples and principal examiner reports. A research tool for building context, not a teaching tool.</div>
+            <div class="tool-chips"><span class="chip">Research</span><span class="chip">Mark schemes</span><span class="chip">Phase 10</span><span class="chip">Examiner reports</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="cta">
+  <div class="container">
+    <div class="cta-inner fade-in">
+      <h2>Ready to build the Chemistry tutor?</h2>
+      <p>The architecture is proven. The twelve phases map directly to the syllabus. The five engines cover every AO. The toolkit fills the gaps a text-based tutor cannot.</p>
+      <div class="cta-actions">
+        <a class="btn-primary" href="https://symbiotic-mobility-systems.github.io/sms-english-tutor/" target="_blank">See the 0500 English tutor &#8599;</a>
+        <a class="btn-ghost" href="https://www.cambridgeinternational.org/Images/697205-2026-2028-syllabus.pdf" target="_blank">Full Chemistry syllabus (PDF) &#8599;</a>
+      </div>
+      <div class="cta-footnote">Cambridge IGCSE Chemistry 0620 &middot; Syllabus for 2026, 2027 and 2028</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-left"><strong>SMS Cambridge Tutor</strong><span class="footer-dot"></span>Chemistry 0620 Architecture Outline</div>
+      <div class="footer-right">Built on the same stack as the 0500 English tutor &middot; Extended for Chemistry's content, calculation, and practical demands</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const phases={
+  1:{title:"States of matter",desc:"Particle theory, kinetic model, changes of state, heating and cooling curves, gas laws, and diffusion. This is the foundation phase — without particle theory, bonding and reactions make no sense. Every subsequent phase builds on the language and concepts established here.",tags:[{t:"AO1",c:"teal"},{t:"AO2",c:"blue"},{t:"Foundation — start here",c:"gray"}],meta:[["Topics","Solids, liquids, gases"],["Key skill","Kinetic particle theory"],["Dependency","None"],["Supplement","Gas law calculations"]]},
+  2:{title:"Atoms, elements and compounds",desc:"Atomic structure, electronic configuration, isotopes, ionic bonding, covalent bonding including dot-and-cross diagrams, giant covalent structures — diamond, graphite, SiO2 — and metallic bonding. The structural layer that explains why all chemical properties are what they are.",tags:[{t:"AO1",c:"teal"},{t:"Dot-and-cross diagrams",c:"gray"},{t:"Requires Phase 1",c:"gray"}],meta:[["Topics","Atomic structure, bonding"],["Key skill","Electronic configuration"],["Dependency","Phase 1"],["Supplement","Metallic bonding detail"]]},
+  3:{title:"Stoichiometry",desc:"Formulae, moles and the Avogadro constant, reacting masses, limiting reactants, concentration, percentage yield, titration calculations, and empirical formulae. The most demanding phase mathematically, and the one most students lose marks on in Paper 4. The Calculation Driller engine is concentrated here.",tags:[{t:"AO2",c:"blue"},{t:"High calculation demand",c:"amber"},{t:"Calculation Driller engine",c:"gray"}],meta:[["Topics","Moles, yield, concentration"],["Key skill","Multi-step calculations"],["Dependency","Phases 1 and 2"],["Supplement","Full mole calculations"]]},
+  4:{title:"Electrochemistry",desc:"Electrolysis, products at electrodes (both inert and active), electroplating, and industrial processes — aluminium extraction and the chlor-alkali process. Electron flow direction is the most common source of conceptual error; the tutor addresses this explicitly through Socratic correction.",tags:[{t:"AO1",c:"teal"},{t:"AO2",c:"blue"},{t:"Requires Phase 2",c:"gray"}],meta:[["Topics","Electrolysis, electroplating"],["Key skill","Electrode product prediction"],["Dependency","Phase 2"],["Supplement","Industrial electrolysis"]]},
+  5:{title:"Chemical energetics",desc:"Exothermic and endothermic reactions, energy profile diagrams, bond energies, and Hess's Law. The AO2 application load is high — energy data is frequently presented in unfamiliar contexts in Paper 4. Supplement content (Hess's Law) significantly increases the calculation demand.",tags:[{t:"AO2",c:"blue"},{t:"AO1",c:"teal"},{t:"Supplement-heavy",c:"gray"}],meta:[["Topics","Exo/endo, bond energies"],["Key skill","Energy profile diagrams"],["Dependency","Phase 3"],["Supplement","Hess's Law calculations"]]},
+  6:{title:"Chemical reactions",desc:"Rate of reaction — surface area, concentration, temperature, catalysts — reversible reactions, Le Chatelier's principle, and industrial processes including the Haber and Contact processes. A* territory. Le Chatelier's principle is the most conceptually demanding single topic in the syllabus.",tags:[{t:"AO1",c:"teal"},{t:"AO2",c:"blue"},{t:"A* territory",c:"coral"}],meta:[["Topics","Rate, equilibrium, Haber"],["Key skill","Le Chatelier's principle"],["Dependency","Phases 1 through 5"],["Supplement","Equilibrium in detail"]]},
+  7:{title:"Acids, bases and salts",desc:"pH scale, neutralisation, preparation of salts by multiple methods — precipitation, titration, direct combination — and titration calculations. High mark density. The methods are well-defined and reward precision: students who know the exact steps score reliably.",tags:[{t:"AO1",c:"teal"},{t:"AO2",c:"blue"},{t:"High mark density",c:"gray"}],meta:[["Topics","pH, neutralisation, salts"],["Key skill","Salt preparation methods"],["Dependency","Phase 4"],["Supplement","Acid-base indicators"]]},
+  8:{title:"The Periodic Table",desc:"Group I, Group VII, and noble gas properties and trends. Trends across periods. Transition metals. Pattern recognition and prediction are the dominant skills — Cambridge regularly asks students to predict properties of elements they have not encountered by applying the trends they know.",tags:[{t:"AO1",c:"teal"},{t:"AO2",c:"blue"},{t:"Pattern-based prediction",c:"gray"}],meta:[["Topics","Groups I, VII, periods"],["Key skill","Predicting from trends"],["Dependency","Phase 2"],["Supplement","Transition metals"]]},
+  9:{title:"Metals",desc:"Reactivity series, extraction methods — reduction by carbon, electrolysis — rusting and prevention, and alloys and their properties. Relatively factual compared to other phases, but application in novel contexts is common in Paper 4. The reactivity series must be memorised exactly.",tags:[{t:"AO1",c:"teal"},{t:"Recall-dense",c:"gray"},{t:"Requires Phase 4",c:"gray"}],meta:[["Topics","Reactivity, extraction, alloys"],["Key skill","Reactivity series recall"],["Dependency","Phases 2 and 4"],["Supplement","Rusting detail"]]},
+  10:{title:"Chemistry of the environment",desc:"Water treatment, air composition and its changes, pollution including greenhouse gases and acid rain, the carbon cycle, and the effects of increasing atmospheric CO2. AO2 application is heavy — data from current scientific sources is frequently introduced in Paper 4.",tags:[{t:"AO2",c:"blue"},{t:"AO1",c:"teal"},{t:"Data interpretation",c:"gray"}],meta:[["Topics","Water, air, pollution"],["Key skill","Data interpretation"],["Dependency","Phases 1 and 2"],["Supplement","Global warming detail"]]},
+  11:{title:"Organic chemistry",desc:"Alkanes, alkenes, alcohols, carboxylic acids, addition and condensation polymers, ethanol production by fermentation and hydration, and cracking. The most content-dense single phase in the syllabus. Structural formulae, displayed formulae, and naming all require the diagram limitation to be addressed.",tags:[{t:"AO1",c:"teal"},{t:"AO2",c:"blue"},{t:"Content-dense",c:"coral"}],meta:[["Topics","Hydrocarbons, polymers"],["Key skill","Structural formulae"],["Dependency","Phases 1 through 3"],["Supplement","Addition polymers"]]},
+  12:{title:"Experimental techniques and analysis",desc:"Separation methods — filtration, distillation, chromatography, crystallisation — qualitative analysis of cations and anions, and titration technique. Heavy AO3 content. Paper 6 preparation is concentrated here. Experimental language precision is tested explicitly: 'anomalous' not 'wrong', 'precision' not 'accuracy'.",tags:[{t:"AO3",c:"coral"},{t:"AO1",c:"teal"},{t:"Paper 6 focus",c:"amber"}],meta:[["Topics","Separation, qual. analysis"],["Key skill","Experimental language"],["Dependency","All phases"],["Supplement","Complex ion tests"]]}
+};
+
+function showPhase(n){
+  const d=document.getElementById('phaseDetail');
+  const p=phases[n];
+  document.getElementById('detailTitle').textContent='Phase '+n+' — '+p.title;
+  document.getElementById('detailDesc').textContent=p.desc;
+  document.getElementById('detailTags').innerHTML=p.tags.map(t=>'<span class="tag '+t.c+'">'+t.t+'</span>').join('');
+  document.getElementById('detailMeta').innerHTML=p.meta.map(r=>'<div class="meta-row"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>').join('');
+  d.classList.add('active');
+  document.querySelectorAll('.element-card').forEach(c=>{c.style.opacity=c.dataset.phase==n?'1':'0.4'});
+  d.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function closePhase(){
+  document.getElementById('phaseDetail').classList.remove('active');
+  document.querySelectorAll('.element-card').forEach(c=>{c.style.opacity='1'});
+}
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
